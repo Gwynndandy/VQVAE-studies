@@ -74,9 +74,9 @@ def filter_signal_ADC_min(data, clean_data, adc_min):
 # data loader
 def get_data(wireplane):
 
-    path_cc = r"/home/maniacalm/bin/VQVAE_studies/sample_data_detector/"
-    path_es = r"/home/maniacalm/bin/VQVAE_studies/sample_data_detector/"
-    noise_path = r"/home/maniacalm/bin/VQVAE_studies/sample_data_detector/"
+    path_cc = r"/data/mwang/dunesnb/1dcnn/train_v01/0128/nucc"
+    path_es = r"/data/mwang/dunesnb/1dcnn/train_v01/0128/nues"
+    noise_path = r"/data/mwang/dunesnb/1dcnn/train_v01/0128/noise"
     print('nu_cc: ', path_cc)
     print('nu_es: ', path_es)
     print('noise: ', noise_path)
@@ -98,7 +98,7 @@ def get_data(wireplane):
     combined_noise = np.concatenate([np.load(noise_path+fname,allow_pickle=True) for fname in noise_filenames[1:]])
     print('--------data loaded!-------')
 
-    return combined_data, combined_clean_data, combined_noise
+    return combined_data, combined_clean_data#, combined_noise
 
 
 def main():
@@ -113,11 +113,11 @@ def main():
         print('Plane:', wireplane, 'window size: ', nticks)
 
         # load raw data
-        combined_data, combined_clean_data, combined_noise = get_data(wireplane)
+        combined_data, combined_clean_data = get_data(wireplane)
         print('---------------------------------')
         print('     signal+noise: ', len(combined_data))
         print('     clean signal: ', len(combined_clean_data))
-        print('     noise       : ', len(combined_noise))
+        #print('     noise       : ', len(combined_noise))
         print('---------------------------------')
 
         # extract waveforms
@@ -141,7 +141,7 @@ def main():
         signal_waveforms, test_signal_waveforms, clean_signal_waveforms, test_clean_waveforms  = train_test_split(
                                                 signal_waveforms, clean_signal_waveforms, test_size=test_size, shuffle=True
                                                 )
-        noise_waveforms = get_std_waveforms(combined_noise, nticks)
+        # noise_waveforms = get_std_waveforms(combined_noise, nticks)
         noiseless_waveform = noise_waveforms*0 # for autoencoder
         print('')
         print('--> noise waveforms extracted, targets (array of zeros) generated for AUTOENCODER')
@@ -207,7 +207,7 @@ def main():
         print('--> shuffled train+test set for good measure')
         print('')
 
-        outpath = "C:\\Users\\vanth\\Desktop\\Workspace\\AUTOENCODER\\processed_data_LATEST\\"
+        outpath = "."
 
         np.save(outpath + "x_train_" + wireplane, x_train)
         print('--> x_train saved to', outpath + "x_train_" + wireplane)

@@ -118,7 +118,7 @@ class NoisyToClean1DDataset(Dataset):
                 "y": torch.tensor(y).float().unsqueeze(0),
             }
 
-def npy_ds(x_train_path,y_train_path,x_test_path,y_test_path):
+def npy_ds(x_train_path,y_train_path,x_test_path,y_test_path,batch_size=65):
     x_train=np.load(x_train_path,allow_pickle=True)
     y_train=np.load(y_train_path,allow_pickle=True)
     x_test=np.load(x_test_path,allow_pickle=True)
@@ -140,9 +140,9 @@ def npy_ds(x_train_path,y_train_path,x_test_path,y_test_path):
         [n_train, n_val],
         generator=torch.Generator().manual_seed(42),
     )
-    train_loader = DataLoader(train_ds, batch_size=64, shuffle=True)
-    val_loader = DataLoader(val_ds, batch_size=64, shuffle=False)
-    test_loader = DataLoader(test_ds, batch_size=64, shuffle=False)
+    train_loader = DataLoader(train_ds, batch_size, shuffle=True)
+    val_loader = DataLoader(val_ds, batch_size, shuffle=False)
+    test_loader = DataLoader(test_ds, batch_size, shuffle=False)
     return train_loader,val_loader,test_loader
 
 def make_np_ds(config,type):
