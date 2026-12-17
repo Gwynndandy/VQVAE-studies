@@ -49,6 +49,7 @@ class Decoder1D(nn.Module):
             nn.Tanh(),
 
             nn.Conv1d(hid, out_ch, 3, padding=1),
+            nn.Upsample(size=127, mode='linear', align_corners=False)
         )
     def forward(self, z):
         return self.net(z)
@@ -265,7 +266,7 @@ def get_vqvae(config):
     return model,optimizer,scheduler, history
 
 class autoencoder(nn.Module):
-    def __init__(self, hid, z_ch, in_ch, out_ch=200):
+    def __init__(self, hid, z_ch, in_ch, out_ch=127):
         super().__init__()
         mid_ch = np.abs(z_ch-hid)//2 + hid 
         self.net = nn.Sequential(

@@ -1,0 +1,1 @@
+epoch,current_lr,lambda_vq,train_loss,val_loss,val_recon,val_vq,skipped

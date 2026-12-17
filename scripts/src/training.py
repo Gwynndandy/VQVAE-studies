@@ -13,6 +13,7 @@ def init(history,run_name,path):
     run_id = run_name + "-" + str(uuid.uuid4().hex)[:6]
 
     filepath = f"{path}/{run_id}/"
+    print(filepath)
     if not os.path.exists(filepath):
         os.makedirs(filepath)
     csv_filename = f"{filepath}/run_data.csv"

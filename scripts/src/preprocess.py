@@ -40,7 +40,7 @@ def extract_wave(data, nticks):
 def get_std_waveforms(data, nticks):
     #Extract and scale waveform data (passthrough rn)
     raw_waveforms = extract_wave(data, nticks)
-    #print(raw_waveforms) 
+    print(raw_waveforms) 
     #scaled_waveforms = waveform_scaler.fit_transform(raw_waveforms)
     return raw_waveforms
 
@@ -74,9 +74,9 @@ def filter_signal_ADC_min(data, clean_data, adc_min):
 # data loader
 def get_data(wireplane):
 
-    path_cc = r"/home/maniacalm/bin/VQVAE_studies/sample_data_detector/"
-    path_es = r"/home/maniacalm/bin/VQVAE_studies/sample_data_detector/"
-    noise_path = r"/home/maniacalm/bin/VQVAE_studies/sample_data_detector/"
+    path_cc = r"/data/mwang/dunesnb/1dcnn/train_v01/0128/nucc/"
+    path_es = r"/data/mwang/dunesnb/1dcnn/train_v01/0128/nues/"
+    noise_path = r"/data/mwang/dunesnb/1dcnn/train_v01/0128/noise/"
     print('nu_cc: ', path_cc)
     print('nu_es: ', path_es)
     print('noise: ', noise_path)
@@ -108,7 +108,7 @@ def main():
     planes_ = ['U', 'V', 'Z']
     if len(args) == 2 and args[0] == '-plane' and args[1] in planes_:
         wireplane = args[1]
-        nticks = 200
+        nticks = 128
         ADC_MIN = 3
         print('Plane:', wireplane, 'window size: ', nticks)
 
@@ -207,7 +207,7 @@ def main():
         print('--> shuffled train+test set for good measure')
         print('')
 
-        outpath = "C:\\Users\\vanth\\Desktop\\Workspace\\AUTOENCODER\\processed_data_LATEST\\"
+        outpath = "0128"
 
         np.save(outpath + "x_train_" + wireplane, x_train)
         print('--> x_train saved to', outpath + "x_train_" + wireplane)

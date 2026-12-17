@@ -24,7 +24,7 @@ if __name__ == "__main__":
     if args.vqvae:
         model,opt,sched,history = ac.get_vqvae(vq_config)
         train,test,val = data.make_np_ds(vq_config,"AE")
-        path = r"/home/maniacalm/bin/VQVAE_studies/run_data/test"
+        path = r"/home/kanderso/VQVAE-studies/run_data/0128"
         csv_filename,path = trn.init(history,"test",path)
         trn.vq_train(model,sched,opt,history,path,vq_config["num_epochs"],train,val,csv_filename)
         trn.vq_eval(model,opt,path,test,history)
