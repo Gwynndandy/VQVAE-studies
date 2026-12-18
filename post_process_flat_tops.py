@@ -61,7 +61,7 @@ if __name__ == "__main__":
     path = pathlib.Path().resolve()
     os.makedirs(os.path.dirname(f"{path}/images/"), exist_ok=True)
     os.chdir(path)
-    vq_config = ac.read_yaml_vqvae(r"/home/maniacalm/bin/VQVAE-studies/scripts/yamls/tester.yaml")
+    vq_config = ac.read_yaml_vqvae(r"/home/kanderso/VQVAE-studies/scripts/yamls/0128.yaml")
     model,opt,sched,history = ac.get_vqvae(vq_config)
     train_loader,val_loader,test_loader = data.make_np_ds(vq_config,"AE")
     
@@ -81,22 +81,27 @@ if __name__ == "__main__":
         plt.tight_layout()
         add_current_plot(path,f"outputs_base",f"Simple Plotting of Samples")
     with doc.create(Section("Model Ouput:")):
-        i=0
-        num_plots=6
-        fig, ax = plt.subplots(num_plots, figsize=(10, 10))
+        j=0
         for batch in train_loader:
-            x = batch["x"][i][0]
-            y = batch["y"][i][0]
+            x = batch["x"]
             print(len(x))
             with torch.no_grad():
                     y_hat, vq_loss, codes = model(x)
-            ax[i].plot(x, label=f"noise", alpha=0.3)
-            ax[i].plot(y, label=f"target", alpha=0.5)
-            ax[i].plot(y_hat, label=f"target", alpha=0.5)
-            i += 1
-            if i>=num_plots:
+            i=0
+            num_plots=6
+            while i < num_plots:
+                fig, ax = plt.subplots(num_plots, figsize=(10, 10))
+                x_item = batch["x"][i][0]
+                y_item = batch["y"][i][0]
+                y_hat_item = y_hat[i][0]
+                ax[i].plot(x_item, label=f"noise", alpha=0.3)
+                ax[i].plot(y_item, label=f"target", alpha=0.5)
+                ax[i].plot(y_hat_item, label=f"target", alpha=0.5)
+                i += 1
+            [(axes.set_ylabel("output"),axes.set_xlabel("ticks"),axes.legend()) for axes in ax]
+            plt.tight_layout()
+            add_current_plot(path,f"outputs_model_{i}_{j}",f"Simple Plotting of Model Output")
+            j += 1
+            if j > 6:
                 break
-        [(axes.set_ylabel("output"),axes.set_xlabel("ticks"),axes.legend()) for axes in ax]
-        plt.tight_layout()
-        add_current_plot(path,f"outputs_base",f"Simple Plotting of Model Output")
     doc.generate_pdf("full", clean_tex=False)
